@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Letter } from "@/lib/letters";
+import ThemeToggle from "@/components/ThemeToggle";
 
 interface Props {
   letter: Letter;
@@ -19,22 +20,34 @@ export default function LetterView({ letter, onBack, onDelete }: Props) {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white flex flex-col items-center px-4 py-16">
+    <main className="relative min-h-screen bg-[var(--color-bg)] flex flex-col items-center px-4 py-16">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
+
       <div className="w-full max-w-xl">
         {/* Nav */}
         <div className="flex justify-between items-center mb-8">
-          <button onClick={onBack} className="text-slate-500 hover:text-slate-300 text-sm transition-colors">
+          <button
+            onClick={onBack}
+            className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] text-sm transition-colors"
+          >
             ← All Letters
           </button>
-          <button onClick={handleDelete} className="text-slate-600 hover:text-red-400 text-xs transition-colors">
+          <button
+            onClick={handleDelete}
+            className="text-[var(--color-text-muted)] hover:text-[var(--color-error)] text-xs transition-colors"
+          >
             Delete
           </button>
         </div>
 
         {/* Header */}
         <div className="mb-6">
-          <p className="text-violet-400 text-sm font-medium mb-1">To: {letter.recipient}</p>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-[var(--color-accent)] uppercase tracking-wider mb-1">
+            To: {letter.recipient}
+          </p>
+          <p className="text-xs text-[var(--color-text-muted)]">
             {new Date(letter.createdAt).toLocaleDateString("en-US", {
               weekday: "long",
               month: "long",
@@ -45,23 +58,23 @@ export default function LetterView({ letter, onBack, onDelete }: Props) {
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 bg-slate-900 border border-slate-800 rounded-xl p-1 mb-6">
+        <div className="flex gap-1 bg-[var(--color-tab-bg)] rounded-xl p-1 mb-6">
           <button
             onClick={() => setTab("letter")}
-            className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+            className={`flex-1 py-2.5 rounded-lg text-sm transition-colors ${
               tab === "letter"
-                ? "bg-slate-800 text-white"
-                : "text-slate-500 hover:text-slate-300"
+                ? "bg-[var(--color-tab-active)] text-[var(--color-text-primary)]"
+                : "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]"
             }`}
           >
             The Letter
           </button>
           <button
             onClick={() => setTab("reflection")}
-            className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+            className={`flex-1 py-2.5 rounded-lg text-sm transition-colors ${
               tab === "reflection"
-                ? "bg-violet-900/50 text-violet-300"
-                : "text-slate-500 hover:text-slate-300"
+                ? "bg-[var(--color-tab-active)] text-[var(--color-text-primary)]"
+                : "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]"
             }`}
           >
             Reflection ✦
@@ -70,21 +83,21 @@ export default function LetterView({ letter, onBack, onDelete }: Props) {
 
         {/* Content */}
         {tab === "letter" ? (
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6">
             <p
-              className="text-slate-300 leading-relaxed whitespace-pre-wrap text-sm"
+              className="text-[var(--color-text-primary)] leading-relaxed whitespace-pre-wrap text-sm"
               style={{ fontFamily: "Georgia, serif" }}
             >
               {letter.content}
             </p>
           </div>
         ) : (
-          <div className="bg-violet-950/40 border border-violet-900/50 rounded-2xl p-6">
-            <p className="text-xs text-violet-400 uppercase tracking-widest mb-4 font-medium">
+          <div className="bg-[var(--color-reflection-bg)] border border-[var(--color-border)] rounded-2xl p-6">
+            <p className="text-xs text-[var(--color-accent)] uppercase tracking-widest mb-4">
               What your letter is really saying
             </p>
             <p
-              className="text-slate-300 leading-relaxed whitespace-pre-wrap text-sm"
+              className="text-[var(--color-text-primary)] leading-relaxed whitespace-pre-wrap text-sm"
               style={{ fontFamily: "Georgia, serif" }}
             >
               {letter.reflection}
