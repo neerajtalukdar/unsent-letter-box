@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Soft Paper defaults — SSR fallback before inline script fires */
+:root {
+  --color-bg: #faf7f2;
+  --color-surface: #fff9f4;
+  --color-border: #ede6d9;
+  --color-border-hover: #c9b49a;
+  --color-text-primary: #3d2b1f;
+  --color-text-secondary: #9c8572;
+  --color-text-muted: #b0998a;
+  --color-accent: #8a6650;
+  --color-cta-bg: #3d2b1f;
+  --color-cta-text: #fdf8f3;
+  --color-reflection-bg: #f5ede0;
+  --color-tab-bg: #ede6d9;
+  --color-tab-active: #ffffff;
+  --color-error: #b45309;
+}
+
+[data-theme="paper"] {
+  --color-bg: #faf7f2;
+  --color-surface: #fff9f4;
+  --color-border: #ede6d9;
+  --color-border-hover: #c9b49a;
+  --color-text-primary: #3d2b1f;
+  --color-text-secondary: #9c8572;
+  --color-text-muted: #b0998a;
+  --color-accent: #8a6650;
+  --color-cta-bg: #3d2b1f;
+  --color-cta-text: #fdf8f3;
+  --color-reflection-bg: #f5ede0;
+  --color-tab-bg: #ede6d9;
+  --color-tab-active: #ffffff;
+  --color-error: #b45309;
+}
+
+[data-theme="journal"] {
+  --color-bg: #0c0a18;
+  --color-surface: #110e24;
+  --color-border: #1e1535;
+  --color-border-hover: #2d2050;
+  --color-text-primary: #ede9fe;
+  --color-text-secondary: #c4b5fd;
+  --color-text-muted: #4a3d6e;
+  --color-accent: #7c5fa0;
+  --color-cta-bg: #5b21b6;
+  --color-cta-text: #ede9fe;
+  --color-reflection-bg: #130f28;
+  --color-tab-bg: #1e1535;
+  --color-tab-active: #2d1f50;
+  --color-error: #f87171;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
 }
